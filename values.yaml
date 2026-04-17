@@ -1,0 +1,27 @@
+replicaCount: 1
+
+image:
+  repository: 562437414591.dkr.ecr.eu-west-2.amazonaws.com/python-api
+  tag: latest
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+redis:
+  host: redis
+  port: 6379
+  password: redis-123
+
+ingress:
+  enabled: true
+  className: alb
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /api
+  paths:
+    - path: /api
+      pathType: Prefix
